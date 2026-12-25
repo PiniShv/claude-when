@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>When: the date and time on every Claude Code message</title>
-<meta name="description" content="When puts the date and time above every message in Claude Code, and tells Claude when each prompt was sent. One small file, no network calls, no account. Free and open source.">
+<meta name="description" content="When puts the date and time above every message in Claude Code, and the model above every reply. It tells Claude the times too. One small file, no network calls, no account. Free and open source.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://claude-when.pinishv.com/">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://claude-when.pinishv.com/">
 <meta property="og:site_name" content="When">
 <meta property="og:title" content="When: the date and time on every Claude Code message">
-<meta property="og:description" content="Every message, with its time. When puts the date and time above each message in Claude Code, and tells Claude when each prompt was sent. Free and open source.">
+<meta property="og:description" content="Every message, with its time. When puts the date and time above each message in Claude Code, and the model above each reply. Free and open source.">
 <meta property="og:image" content="https://claude-when.pinishv.com/media/social.png">
 <meta property="og:image:alt" content="When: the date and time on every Claude Code message.">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="When: the date and time on every Claude Code message.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"When","url":"https://claude-when.pinishv.com/","description":"A mod for Claude Code that puts the date and time on every message and tells Claude when each prompt was sent.","applicationCategory":"DeveloperApplication","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://github.com/PiniShv/claude-when","author":{"@type":"Person","name":"Pini Shvartsman"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"When","url":"https://claude-when.pinishv.com/","description":"A mod for Claude Code that puts the date and time on every message and the model on every reply, and tells Claude the times.","applicationCategory":"DeveloperApplication","license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":"https://github.com/PiniShv/claude-when","author":{"@type":"Person","name":"Pini Shvartsman"}}
 </script>
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="when-sim.css">
@@ -179,7 +179,7 @@ html:not(.js) .frame{aspect-ratio:auto;height:auto}
 .bento{display:grid;gap:clamp(12px,1.5vw,20px);grid-template-columns:repeat(12,minmax(0,1fr))}
 .tile{position:relative;grid-column:span 12;display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:clamp(26px,3.2vw,44px);border-radius:clamp(22px,2.6vw,30px);background:var(--tile);color:var(--text)}
 .tile h3{font-size:clamp(1.5rem,1.15rem + 1vw,2rem);line-height:1.1;letter-spacing:-.02em;max-width:13em}
-.tile p{margin:12px 0 0;max-width:30em;color:var(--muted);text-wrap:pretty}
+.tile>p{margin:12px 0 0;max-width:30em;color:var(--muted);text-wrap:pretty}
 .tile .vis{margin-top:auto;padding-top:clamp(28px,3.6vw,44px)}
 .tile .tag{margin:0 0 12px;font-size:.8125rem;font-weight:600;letter-spacing:0;color:var(--hot)}
 @media (min-width:640px) and (max-width:979px){.t4{grid-column:span 6}.t4:last-child{grid-column:span 12}}
@@ -189,6 +189,7 @@ html:not(.js) .frame{aspect-ratio:auto;height:auto}
 .mock .ws__bar,.mock .ws__input{display:none}
 .mock .ws__body{padding:0 1.2em}
 .mock .ws__flow{padding-top:1.2em}
+.mock .m__time{font-size:.7em}
 .tile .onlyc{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:.8125rem;font-weight:500;letter-spacing:0}
 .onlyc .i{width:14px;height:14px}
 
@@ -336,14 +337,14 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <div class="wrap">
 <p class="kicker" data-e style="--e:0">When</p>
 <h1 id="h-hero" data-e style="--e:1"><span class="mu">Every message.</span> <span>With its time.</span></h1>
-<p class="lede" data-e style="--e:2"><b>The date and time on every Claude Code message.</b> A dim line above each message you send and each reply from Claude.</p>
+<p class="lede" data-e style="--e:2"><b>The date and time on every Claude Code message.</b> A dim line above each one. On a reply, it also names the model that wrote it.</p>
 <div class="cta" data-e style="--e:3">
 <a class="btn" href="#install">Install When</a>
 <a class="btn btn-2" href="https://github.com/PiniShv/claude-when">View the source on GitHub</a>
 </div>
 <p class="fact" data-e style="--e:4">Free and open source. One small file. No network calls.</p>
 </div>
-<div class="shot" role="img" aria-label="A chat window. A message from the user, Run the full test suite and fix what fails, has its date and time above it. Claude's reply has its own date and time above it.">
+<div class="shot" role="img" aria-label="A chat window. A message from the user, Run the full test suite and fix what fails, has its date and time above it. Claude's reply has its own date and time above it, then the model and its effort level: Opus 5.6, high effort.">
 <div data-sim="static" data-from="0" data-to="3" aria-hidden="true"></div>
 </div>
 </section>
@@ -358,7 +359,7 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <div class="frame" data-sim-host>
 <div class="win"><div data-sim="loop" aria-hidden="true"></div></div>
 </div>
-<figcaption class="sr">A short session. You ask Claude to run the test suite and fix what fails. Claude starts replying five seconds later. About four minutes after your first message it says all 212 tests pass. About four minutes after that you ask how long that took, and two seconds later Claude answers: 4 minutes 12 seconds. Every message has its date and time above it.</figcaption>
+<figcaption class="sr">A short session. You ask Claude to run the test suite and fix what fails. Five seconds later Claude says how it will start. About four minutes after your first message it says all 212 tests pass. About four minutes after that you ask how long that took, and two seconds later Claude answers: 4 minutes 12 seconds. Every message has its date and time above it. Claude's replies also name the model and its effort level.</figcaption>
 </figure>
 <p class="fact" style="text-align:center;margin-top:18px">A drawn example, shown on your own clock. Use the pause button by the window to stop it.</p>
 <noscript><p class="fact" style="text-align:center;margin-top:8px">Turn on JavaScript to watch the demo.</p></noscript>
@@ -368,7 +369,7 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <section class="sec say" aria-labelledby="h-say">
 <div class="wrap">
 <h2 id="h-say" class="sr">Why When</h2>
-<p data-words>Claude Code shows no time on its messages. So in a long session, you cannot tell when you asked something, or how long a step took. <strong>When puts the date and time on every message.</strong> It also tells Claude when each prompt was sent, so Claude can answer from real times.</p>
+<p data-words>In a long session, it is hard to tell when you asked something, how long a step took, or which model answered. <strong>When puts the date and time on every message, and the model on every reply.</strong> It tells Claude the times too, so Claude can answer from them.</p>
 </div>
 </section>
 
@@ -390,15 +391,15 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <article class="tile t4">
 <p class="tag">On screen</p>
 <h3>Claude's replies.</h3>
-<p>Each reply gets one too. A reply's time is when Claude started writing it.</p>
-<div class="vis"><div class="mock" role="img" aria-label="Claude's reply, with its date and time above it, and a second reply, All 212 tests pass now, with its own date and time above it."><div data-sim="static" data-from="1" data-to="3" aria-hidden="true"></div></div></div>
+<p>Each reply gets one too, with the model that wrote it and its effort level. The time is when Claude finished it.</p>
+<div class="vis"><div class="mock" role="img" aria-label="Claude's reply, with the date, the time, the model and its effort level above it, and a second reply, All 212 tests pass now, with its own line above it."><div data-sim="static" data-from="1" data-to="3" aria-hidden="true"></div></div></div>
 </article>
 
 <article class="tile t4">
 <p class="tag">In the model's view</p>
 <h3>Claude's own sense of time.</h3>
-<p>When tells Claude when each prompt was sent. Ask how long a step took and Claude answers from real times.</p>
-<div class="vis"><p class="onlyc"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>A hidden note only Claude sees</p><div class="mock" role="img" aria-label="You ask, How long did that take. Claude answers, 4 minutes 12 seconds, from the times you asked and the tests passed."><div data-sim="static" data-from="3" data-to="5" aria-hidden="true"></div></div></div>
+<p>When tells Claude when each prompt came in and, unless Claude is still working, when its last reply ended. Ask how long that took and Claude answers from real times.</p>
+<div class="vis"><p class="onlyc"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg>A hidden note only Claude sees</p><div class="mock" role="img" aria-label="You ask, How long did that take. Claude answers, 4 minutes 12 seconds, from the time you asked and the time it finished."><div data-sim="static" data-from="3" data-to="5" aria-hidden="true"></div></div></div>
 </article>
 
 </div>
@@ -409,19 +410,19 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <div class="wrap">
 <div class="head">
 <h2 id="h-how">Send. Write. <span class="mu">Stamped.</span></h2>
-<p class="lede">When reads the computer's clock. <b>It keeps one time per message on your computer.</b></p>
+<p class="lede">Claude Code already saves when each message was written, and by which model. <b>When shows it, whenever you look.</b></p>
 </div>
 <ol class="tl" aria-label="The example session, in time order">
 <li data-msg="0"><time datetime="2026-11-21T19:15:26">19:15:26</time><span class="d">2026-11-21</span><p><b>You send</b> a message.</p></li>
-<li data-msg="1"><time datetime="2026-11-21T19:15:31">19:15:31</time><span class="d">2026-11-21</span><p><b>Claude starts</b> writing a reply.</p></li>
-<li data-msg="2"><time datetime="2026-11-21T19:19:38">19:19:38</time><span class="d">2026-11-21</span><p><b>Claude starts</b> its next reply: all 212 tests pass.</p></li>
+<li data-msg="1"><time datetime="2026-11-21T19:15:31">19:15:31</time><span class="d">2026-11-21</span><p><b>Claude says</b> how it will start.</p></li>
+<li data-msg="2"><time datetime="2026-11-21T19:19:38">19:19:38</time><span class="d">2026-11-21</span><p><b>Claude is done:</b> all 212 tests pass.</p></li>
 <li data-msg="3"><time datetime="2026-11-21T19:24:02">19:24:02</time><span class="d">2026-11-21</span><p><b>You ask</b> how long that took.</p></li>
 <li data-msg="4"><time datetime="2026-11-21T19:24:04">19:24:04</time><span class="d">2026-11-21</span><p><b>Claude answers:</b> 4 minutes 12 seconds.</p></li>
 </ol>
 <ol class="steps3" role="list">
-<li><h3>You send a message.</h3><p>When notes the time on your computer's clock. It also tells Claude, in a hidden note only the model sees.</p></li>
-<li><h3>Claude starts writing.</h3><p>The time of a reply is when Claude started writing it, not when it finished.</p></li>
-<li><h3>The time is drawn above.</h3><p>A dim line shows above each message, on screen only. Your transcript is not changed.</p></li>
+<li><h3>You send a message.</h3><p>When tells Claude the time, in a hidden note only the model sees. The note also says when Claude's last reply ended, unless Claude is still working.</p></li>
+<li><h3>Claude writes a reply.</h3><p>Claude Code saves it in the session's transcript, with the time it was finished, the model and the effort level.</p></li>
+<li><h3>The line is drawn above.</h3><p>When finds each message there and draws its line, on screen only. A reply that came in while you were away has its real time.</p></li>
 </ol>
 </div>
 </section>
@@ -431,18 +432,18 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <div>
 <p class="eyebrow">Small enough to read</p>
 <h2 id="h-trust">One small file.</h2>
-<p class="lede">No network calls, no telemetry and no account. <b>It reads the computer's clock and keeps one time per message on your computer.</b></p>
+<p class="lede">No network calls, no telemetry and no account. <b>It reads the computer's clock and the open session's transcript. It writes no files.</b></p>
 <p class="more" style="text-align:left"><a class="go" href="https://github.com/PiniShv/claude-when">Read the source on GitHub</a></p>
 </div>
 <dl class="kv">
 <div><dt>Files</dt><dd>1 TypeScript file</dd></div>
-<div><dt>Size</dt><dd>About 150 lines</dd></div>
+<div><dt>Size</dt><dd>About 240 lines</dd></div>
 <div><dt>Dependencies</dt><dd>None</dd></div>
 <div><dt>Network calls</dt><dd>None</dd></div>
 <div><dt>Telemetry</dt><dd>None</dd></div>
 <div><dt>Account</dt><dd>None</dd></div>
-<div><dt>Reads</dt><dd>The computer's clock</dd></div>
-<div><dt>Saves</dt><dd>One time per message, on your computer</dd></div>
+<div><dt>Reads</dt><dd>The clock and the open session</dd></div>
+<div><dt>Writes</dt><dd>No files</dd></div>
 </dl>
 </div>
 </section>
@@ -454,9 +455,9 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <p class="lede">What When does not do, <b>said up front.</b></p>
 </div>
 <ul class="facts" role="list">
-<li><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><h3>Image-only messages get no time.</h3><p>A message that is only an image, with no text, gets no time.</p></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Older messages get no time.</h3><p>Messages from before you installed When get no time.</p></li>
-<li><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><h3>Desktop, terminal and VS Code.</h3><p>It is verified in the Claude Code desktop app, in the terminal and in the VS Code panel. You need a Claude Code version that supports mods.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><h3>Some messages get no line.</h3><p>Claude Code does not let a mod draw on all of them. It leaves out a slash command in the terminal, for example, and in the desktop app a message that is only an image.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><h3>Older messages need a recent version.</h3><p>With Claude Code 2.1.334 or newer, messages from before you installed When get their line too. With an older version, only new messages get one, and not all of them.</p></li>
+<li><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><h3>Desktop, terminal and VS Code.</h3><p>It works in the Claude Code desktop app, in the terminal and in the VS Code panel. VS Code also shows message times of its own. You can turn those off in its settings.</p></li>
 </ul>
 </div>
 </section>
@@ -516,7 +517,7 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 </div>
 </div>
 </div>
-<p class="fine">Messages from before you installed When get no time. <a href="#good-to-know">See the limits</a>.</p>
+<p class="fine">Messages from before you installed When get their line too. <a href="#good-to-know">See the limits</a>.</p>
 </div>
 </section>
 
@@ -528,19 +529,23 @@ html:not(.js) .panel+.panel{border-top:1px solid rgba(255,255,255,.12)}
 <div class="faq">
 <details open>
 <summary>Does it send data anywhere?</summary>
-<div class="a"><p>No. When has no network calls, no telemetry and no account. It reads the computer's clock and keeps one time per message on your computer. Nothing leaves it.</p></div>
+<div class="a"><p>No. When has no network calls, no telemetry and no account. The one thing it adds is a hidden note that holds only times, and that goes to Claude with your prompt.</p></div>
+</details>
+<details>
+<summary>Does it read my messages?</summary>
+<div class="a"><p>Yes, on your computer only. Claude Code saves the open session in a file, the transcript. When reads that file to find the time and the model of each message. It also sees your prompts, and Claude's replies and thinking, as they come in. It keeps this in memory and writes no files.</p></div>
 </details>
 <details>
 <summary>Does it change my chat history?</summary>
-<div class="a"><p>No. The transcript is not changed. The time line is drawn on screen only.</p></div>
+<div class="a"><p>No. When only reads the transcript, and the line is drawn on screen only. The hidden note for Claude is part of your prompt, so Claude Code saves it with the prompt.</p></div>
 </details>
 <details>
 <summary>Which app does it work in?</summary>
-<div class="a"><p>It works in the Claude Code desktop app, in the terminal and in the VS Code panel, and all three are verified. On the Claude mobile app you do not see the time line, but Claude still gets the send time of each message you type there. You need a Claude Code version that supports mods.</p></div>
+<div class="a"><p>It works in the Claude Code desktop app, in the terminal and in the VS Code panel. On the Claude mobile app you do not see the line, but Claude still gets the times. It is tested with Claude Code 2.1.316 and newer.</p></div>
 </details>
 <details>
-<summary>Why does an image-only message show no time?</summary>
-<div class="a"><p>When puts the time on messages that have text. A message that is only an image, with no text, gets no time. Messages from before you installed When get no time either.</p></div>
+<summary>Why does a message have no line?</summary>
+<div class="a"><p>When draws on every message in the main chat that Claude Code lets a mod draw on. It leaves out a message that is only an image (desktop app and VS Code), a summary between two tool calls (desktop app), and a <code>/</code> or <code>!</code> command (terminal). With a Claude Code older than 2.1.334, older messages, a prompt that had to wait for Claude, and replies in the desktop app and VS Code get none either.</p></div>
 </details>
 <details>
 <summary>How do I remove it?</summary>

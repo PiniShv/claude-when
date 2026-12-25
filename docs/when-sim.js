@@ -10,11 +10,12 @@
   // how long the tests took: from the first message to the third.
   const MSGS = [
     { r: 'u', at: .5,  off: 0,   text: 'Run the full test suite and fix what fails.' },
-    { r: 'a', at: 2.1, off: 5,   lines: ['Running the full suite.', 'Three tests fail. Fixing them now.', 'Fixed. Running the suite again.'], ran: 'Ran 14 commands', ranAt: 4.9 },
-    { r: 'a', at: 6.3, off: 252, lines: ['<b>All 212 tests pass now.</b>'] },
+    { r: 'a', at: 2.1, off: 5,   lines: ['I will run the full suite first, then fix what fails.'], ran: 'Ran 14 commands', ranAt: 4.9 },
+    { r: 'a', at: 6.3, off: 252, lines: ['Three tests failed. I fixed them.', '<b>All 212 tests pass now.</b>'] },
     { r: 'u', at: 8.6, off: 516, text: 'How long did that take?' },
-    { r: 'a', at: 10.6, off: 518, lines: ['{dur}. You asked at {@0} and the tests passed at {@2}.'] },
+    { r: 'a', at: 10.6, off: 518, lines: ['{dur}. You asked at {@0} and I finished at {@2}.'] },
   ];
+  const BY = ' · Opus 5.6 · high effort'; // what the line of a reply adds to the time
   const tookS = MSGS[2].off - MSGS[0].off;
   const DUR = `${Math.floor(tookS / 60)} minutes ${tookS % 60} seconds`;
   const FIXED = new Date(2026, 10, 21, 19, 15, 26).getTime();
@@ -55,7 +56,7 @@
     const items = [];
     MSGS.slice(from, to).forEach(m => {
       const box = el('div', 'm ' + (m.r === 'u' ? 'm--user' : 'm--asst'));
-      const time = el('span', 'm__time'); time.textContent = ymd(at(m.off)) + ' ' + hms(at(m.off)); box.append(time);
+      const time = el('span', 'm__time'); time.textContent = ymd(at(m.off)) + ' ' + hms(at(m.off)) + (m.r === 'a' ? BY : ''); box.append(time);
       const it = { m, box, time, cs: [], bubble: null, ran: null };
       if (m.r === 'u') { it.bubble = el('div', 'm__bubble'); it.bubble.textContent = m.text; box.append(it.bubble); }
       else {

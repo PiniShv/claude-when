@@ -4,4 +4,4 @@ blank_issues_enabled: true
 contact_links:
   - name: Read what to expect
     url: https://github.com/PiniShv/claude-when#good-to-know
-    about: Image-only messages and messages from before the install get no time. Check this list first.
+    about: Some messages get no line, such as a slash command in the terminal. Check this list first.

@@ -1,5 +1,6 @@
 {
   "name": "claude-when",
+  "description": "When: the date and time on every message in Claude Code, and the model on every reply.",
   "owner": { "name": "Pini Shvartsman" },
   "plugins": [{ "name": "when", "source": "./" }]
 }

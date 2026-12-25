@@ -4,7 +4,7 @@
 
 ### Every message. With its time.
 
-**The date and time above every message in Claude Code, yours and Claude's.**
+**The date and time above every message in Claude Code, and the model that wrote each reply.**
 
 ![Latest version](https://img.shields.io/github/v/release/PiniShv/claude-when?label=version)
 ![Works in the desktop app, the terminal and VS Code](https://img.shields.io/badge/works%20in-desktop%20%C2%B7%20terminal%20%C2%B7%20VS%20Code-111)
@@ -21,20 +21,28 @@ claude plugin install when --marketplace PiniShv/claude-when
 
 </div>
 
-Claude Code does not show when a message was sent. In a long session you cannot
-tell when you asked something, or how long a step took. When adds a quiet line
-above each message, and tells Claude the time too.
+In a long session it is hard to tell when you asked something, how long a step
+took, or which model answered. When adds a quiet line above each message that
+says so:
+
+```
+2026-11-21 19:19:38 · Opus 5.6 · high effort
+```
 
 ## What it does
 
-- **Your messages and Claude's replies both get a time.** Date and time, in your
-  local time zone.
-- **A reply's time is when Claude started writing it.** The gap between two lines
-  is how long the work took.
-- **Claude knows the time too.** Each prompt carries a hidden note with its send
-  time. Ask "how long did that take?" and Claude can answer from real times.
+- **Your messages show when you sent them.** Date and time, in your local time
+  zone.
+- **Claude's replies show when they were finished, and by which model.** So you
+  can see when Claude Code switched to another model or effort level.
+- **You do not have to be looking.** A reply that came in while you were in
+  another session has its real time when you open it. So do messages from before
+  you installed When.
+- **Claude knows the times too.** Each prompt carries a hidden note: when it came
+  in and, unless Claude is still working, when its last reply ended. Ask "how
+  long did that take?" and Claude can work it out.
 
-![When showing a time above each message](docs/media/demo.gif)
+![When showing a line above each message: the date and time, and the model on each reply](docs/media/demo.gif)
 
 ## Install
 
@@ -68,33 +76,48 @@ claude plugin uninstall when@claude-when
 
 ## Nothing to trust
 
-- One TypeScript file, about 150 lines. Read it: [hooks/register.tsx](hooks/register.tsx).
+- One TypeScript file, about 240 lines. Read it: [hooks/register.tsx](hooks/register.tsx).
 - No dependencies.
-- No network calls, no telemetry, no account. It reads your computer's clock and
-  keeps one time per message in a small file on your computer.
+- No network calls, no telemetry, no account.
+- It reads your computer's clock, your prompts and Claude's replies, and the
+  transcript: the file in which Claude Code saves the open session on your
+  computer. It writes no files.
 
 ## Good to know
 
 - **Where it works:** the Claude Code desktop app, the terminal and the VS Code
-  panel. VS Code draws the time in a small card labelled with the plugin's name.
+  panel. VS Code draws the line in a small card labelled with the plugin's name.
+- **VS Code has message times of its own.** If you do not want both, turn off
+  **Claude Code: Show Message Timestamps** in the VS Code settings.
 - **Mobile:** the Claude mobile app does not ask the mod to draw, so you see no
-  time line there. Claude still gets the send time of each message you type.
-- **What gets a time:** every message with text. A message that is only an image
-  gets none, and neither do messages from before you installed When.
-- **Saved times:** kept on your computer for the last 20,000 messages. A resumed
-  session shows the times of messages sent after When was installed.
-- **Version:** needs a Claude Code version that supports mods.
+  line there. Claude still gets the times.
+- **What gets a line:** every message in the main chat that Claude Code lets a mod
+  draw on. It leaves out a message that is only an image (desktop app and VS Code),
+  a summary between two tool calls (desktop app), and a `/` or `!` command
+  (terminal). A prompt that has to wait gets its line when Claude takes it.
+- **Which model:** the one that answered, also when you had chosen another one.
+- **Version:** use Claude Code 2.1.334 or newer. When also runs on older versions,
+  from 2.1.316 on, but there some messages get no line: older ones, a prompt that
+  had to wait for Claude, and replies in the desktop app and VS Code.
 
 ## How it works
 
 When is a mod: a small plugin that draws on Claude Code's own message rows.
 
-1. When you send a prompt, it notes the time and adds it to what Claude reads.
-2. The first time a message is drawn, it puts that time on a dim line above the
-   message and saves it. A reply's time is the moment Claude started writing it.
-3. When you resume a session, the saved times are drawn again.
+1. Claude Code saves each message in the session's transcript with its time, and
+   a reply also with its model and effort level.
+2. When a message is drawn, When finds it there and puts that on a dim line above
+   it. So it does not matter when you look.
+3. A new message is often drawn before it is saved. Until then, When uses what
+   Claude Code tells it about the message. If the saved time is another one, When
+   draws the line again.
 
-The transcript is not changed. The time line is drawn on screen only.
+When reads the transcript and never edits it. The line is drawn on screen only.
+The hidden note is part of your prompt, so Claude Code saves it with the prompt.
+
+The format of the transcript belongs to Claude Code and can change. If it does,
+older messages lose their line until When is updated. Most new messages keep
+theirs, and nothing else breaks.
 
 ## Develop
 
@@ -105,6 +128,8 @@ claude plugin validate .
 ```bash
 claude plugin test .
 ```
+
+The tests need Claude Code 2.1.334 or newer.
 
 ## More
 

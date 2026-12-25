@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: A time is missing, wrong or in the wrong place
+about: A time or a model is missing, wrong or in the wrong place
 title: ''
 labels: bug
 assignees: ''

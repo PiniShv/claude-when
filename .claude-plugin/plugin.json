@@ -1,6 +1,6 @@
 {
   "name": "when",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shows the date and time on every message in Claude Code, and the model that wrote each reply. Tells Claude the times too.",
   "license": "Apache-2.0",
   "author": {

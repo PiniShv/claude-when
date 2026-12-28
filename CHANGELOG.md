@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
 ### Added
 
 - Each reply names the model that wrote it and its effort level, for example
@@ -33,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The hidden note tells Claude when a prompt was received, not when it was sent.
   The two differ when a prompt had to wait.
 - When reads the open session's transcript and keeps no file of its own. The times
-  that 0.2.0 saved are not used any more.
+  that 0.2.0 saved stay on your computer, but they are not used any more.
 - Use Claude Code 2.1.334 or newer. With an older version, older messages, a prompt
   that had to wait for Claude, and replies in the desktop app and VS Code get no
   line.
